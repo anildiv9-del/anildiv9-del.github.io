@@ -1,51 +1,346 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PC Expert - Remote PC Support</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #6B4EFF, #FF6B9D);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-        .container { max-width: 600px; }
-        h1 { font-size: 48px; margin-bottom: 10px; }
-        p { font-size: 20px; margin-bottom: 30px; opacity: 0.9; }
-        .tagline { font-size: 16px; opacity: 0.8; margin-bottom: 40px; }
-        .links a {
-            display: inline-block;
-            background: white;
-            color: #6B4EFF;
-            padding: 12px 30px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: bold;
-            margin: 10px;
-        }
-        .contact { margin-top: 40px; opacity: 0.8; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC Expert - Remote PC Support</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; color: #333; }
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, #6B4EFF, #FF6B9D);
+  padding: 20px;
+  text-align: center;
+  color: white;
+}
+.header img { width: 100px; border-radius: 50%; margin-bottom: 15px; }
+.header h1 { font-size: 36px; font-weight: 900; }
+.header p { font-size: 16px; opacity: 0.9; margin-top: 8px; }
+.header .tagline { font-size: 14px; opacity: 0.8; margin-top: 5px; }
+
+/* Nav */
+.nav {
+  background: white;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav a {
+  color: #6B4EFF;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #6B4EFF22, #FF6B9D22);
+  padding: 60px 20px;
+  text-align: center;
+}
+.hero h2 { font-size: 32px; color: #6B4EFF; margin-bottom: 15px; }
+.hero p { font-size: 16px; color: #555; max-width: 600px; margin: 0 auto 30px; line-height: 1.7; }
+.btn {
+  background: linear-gradient(135deg, #6B4EFF, #FF6B9D);
+  color: white;
+  padding: 15px 40px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-block;
+  margin: 10px;
+}
+.btn-outline {
+  border: 2px solid #6B4EFF;
+  color: #6B4EFF;
+  padding: 13px 40px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-block;
+  margin: 10px;
+}
+
+/* Features */
+.features {
+  padding: 60px 20px;
+  background: white;
+}
+.features h2 { text-align: center; font-size: 28px; color: #333; margin-bottom: 40px; }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.feature-card {
+  background: #f9f9ff;
+  border-radius: 16px;
+  padding: 25px;
+  text-align: center;
+  border: 1px solid #eee;
+}
+.feature-card .icon { font-size: 40px; margin-bottom: 15px; }
+.feature-card h3 { color: #6B4EFF; font-size: 18px; margin-bottom: 10px; }
+.feature-card p { color: #666; font-size: 14px; line-height: 1.6; }
+
+/* Plans */
+.plans {
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #6B4EFF11, #FF6B9D11);
+}
+.plans h2 { text-align: center; font-size: 28px; color: #333; margin-bottom: 10px; }
+.plans .subtitle { text-align: center; color: #666; margin-bottom: 40px; }
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.plan-card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  border: 2px solid #eee;
+  position: relative;
+}
+.plan-card.popular { border-color: #FF6B9D; }
+.popular-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #6B4EFF, #FF6B9D);
+  color: white;
+  padding: 4px 20px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.plan-card h3 { font-size: 22px; color: #333; margin-bottom: 5px; }
+.plan-card .price { font-size: 36px; font-weight: 900; color: #6B4EFF; margin: 15px 0; }
+.plan-card .price span { font-size: 16px; color: #999; }
+.plan-card ul { list-style: none; margin: 20px 0; text-align: left; }
+.plan-card ul li { padding: 5px 0; color: #555; font-size: 14px; }
+.plan-card ul li::before { content: "✓ "; color: #6B4EFF; font-weight: 700; }
+
+/* How it works */
+.how {
+  padding: 60px 20px;
+  background: white;
+}
+.how h2 { text-align: center; font-size: 28px; color: #333; margin-bottom: 40px; }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 25px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.step { text-align: center; padding: 20px; }
+.step-number {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #6B4EFF, #FF6B9D);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 900;
+  margin: 0 auto 15px;
+}
+.step h3 { color: #333; margin-bottom: 8px; }
+.step p { color: #666; font-size: 14px; line-height: 1.6; }
+
+/* Contact */
+.contact {
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #6B4EFF, #FF6B9D);
+  text-align: center;
+  color: white;
+}
+.contact h2 { font-size: 28px; margin-bottom: 15px; }
+.contact p { font-size: 16px; opacity: 0.9; margin-bottom: 20px; }
+.contact a { color: white; font-weight: 700; font-size: 18px; }
+
+/* Footer */
+.footer {
+  background: #333;
+  color: #ccc;
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 14px;
+}
+.footer a { color: #6B4EFF; text-decoration: none; margin: 0 10px; }
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>PC EXPERT</h1>
-        <p>Your PC Repair Partner</p>
-        <div class="tagline">Solve. Optimize. Secure.</div>
-        <div class="links">
-            <a href="/privacy-policy">Privacy Policy</a>
-            <a href="/privacy-policy/delete-account.html">Delete Account</a>
-        </div>
-        <div class="contact">
-            <p>Contact: pc.expertapp@gmail.com</p>
-        </div>
+
+<!-- Header -->
+<div class="header">
+  <h1>🖥️ PC EXPERT</h1>
+  <p>Your Trusted Remote PC Support Partner</p>
+  <div class="tagline">Solve. Optimize. Secure.</div>
+</div>
+
+<!-- Nav -->
+<div class="nav">
+  <a href="#features">Features</a>
+  <a href="#plans">Plans</a>
+  <a href="#how">How It Works</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <h2>Get Instant PC Support From Experts</h2>
+  <p>Is your computer running slow? Virus problems? Software issues? Our certified PC experts are ready to help you remotely — fast, affordable, and secure.</p>
+  <a href="https://play.google.com/store/apps/details?id=com.pcexpert.support" class="btn">📱 Download App</a>
+  <a href="#plans" class="btn-outline">View Plans</a>
+</div>
+
+<!-- Features -->
+<div class="features" id="features">
+  <h2>Why Choose PC Expert?</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="icon">🔒</div>
+      <h3>Secure & Safe</h3>
+      <p>All remote sessions are encrypted and secure. Your data is always protected.</p>
     </div>
+    <div class="feature-card">
+      <div class="icon">⚡</div>
+      <h3>Fast Support</h3>
+      <p>Connect with an expert within minutes. No long waiting times.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">💰</div>
+      <h3>Affordable Plans</h3>
+      <p>Starting from just ₹299. Points never expire — no monthly subscription.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">👨‍💻</div>
+      <h3>Expert Technicians</h3>
+      <p>Verified and experienced PC support professionals at your service.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📱</div>
+      <h3>Easy to Use</h3>
+      <p>Simple mobile app. Submit your issue in minutes and get it resolved remotely.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🖥️</div>
+      <h3>All Windows Versions</h3>
+      <p>Support for Windows 7, 8, 10, and 11. All brands and models supported.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Plans -->
+<div class="plans" id="plans">
+  <h2>Choose Your Plan</h2>
+  <p class="subtitle">Points never expire · No monthly subscription · One-time payment</p>
+  <div class="plans-grid">
+    <div class="plan-card">
+      <h3>Basic Pack</h3>
+      <div class="price">₹299 <span>one-time</span></div>
+      <ul>
+        <li>100 Points</li>
+        <li>~5 Issues</li>
+        <li>Points Never Expire</li>
+        <li>Email Support</li>
+        <li>Remote PC Access</li>
+      </ul>
+      <a href="https://play.google.com/store/apps/details?id=com.pcexpert.support" class="btn">Get Started</a>
+    </div>
+    <div class="plan-card popular">
+      <div class="popular-badge">⭐ MOST POPULAR</div>
+      <h3>Pro Pack</h3>
+      <div class="price">₹599 <span>one-time</span></div>
+      <ul>
+        <li>250 Points</li>
+        <li>~12 Issues</li>
+        <li>Points Never Expire</li>
+        <li>Priority Support</li>
+        <li>Remote PC Access</li>
+      </ul>
+      <a href="https://play.google.com/store/apps/details?id=com.pcexpert.support" class="btn">Get Started</a>
+    </div>
+    <div class="plan-card">
+      <h3>Elite Pack</h3>
+      <div class="price">₹999 <span>one-time</span></div>
+      <ul>
+        <li>500 Points</li>
+        <li>~25 Issues</li>
+        <li>Points Never Expire</li>
+        <li>VIP Support</li>
+        <li>Remote PC Access</li>
+      </ul>
+      <a href="https://play.google.com/store/apps/details?id=com.pcexpert.support" class="btn">Get Started</a>
+    </div>
+  </div>
+</div>
+
+<!-- How It Works -->
+<div class="how" id="how">
+  <h2>How It Works</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3>Download App</h3>
+      <p>Download PC Expert app from Google Play Store for free.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3>Create Account</h3>
+      <p>Sign up with your email or Google account in seconds.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <h3>Buy Points</h3>
+      <p>Purchase a points pack that suits your needs. Starting at ₹299.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">4</div>
+      <h3>Submit Issue</h3>
+      <p>Describe your PC problem and our expert will connect remotely.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">5</div>
+      <h3>Problem Solved!</h3>
+      <p>Sit back and relax while our expert fixes your PC remotely.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Contact -->
+<div class="contact" id="contact">
+  <h2>Need Help?</h2>
+  <p>Contact us anytime — we're here to help!</p>
+  <a href="mailto:pc.expertapp@gmail.com">📧 pc.expertapp@gmail.com</a>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p>© 2026 PC Expert. All Rights Reserved.</p>
+  <br>
+  <a href="https://anildiv9-del.github.io/privacy-policy/">Privacy Policy</a>
+  <a href="https://anildiv9-del.github.io/privacy-policy/delete-account.html">Delete Account</a>
+  <a href="mailto:pc.expertapp@gmail.com">Contact Us</a>
+</div>
+
 </body>
 </html>
